@@ -65,12 +65,12 @@ def main():
     b = score(new, new_meta, X, y)
 
     lines = [
-        "| holdout, 5,000 readings | main | this change |",
+        "| holdout, 5,000 readings  | main                    | this change             |",
         "|---|---|---|",
-        f"| ROC AUC | {a['auc']:.3f} | {b['auc']:.3f} |",
-        f"| threshold | {old_meta['threshold']} | {new_meta['threshold']} |",
-        f"| recall at the threshold | {a['recall']:.3f} | {b['recall']:.3f} |",
-        f"| pumps flagged | {a['flagged']:.1%} | {b['flagged']:.1%} |"
+        f"| ROC AUC                 | {a['auc']:.3f}          | {b['auc']:.3f}          |",
+        f"| threshold               | {old_meta['threshold']} | {new_meta['threshold']} |",
+        f"| recall at the threshold | {a['recall']:.3f}       | {b['recall']:.3f}       |",
+        f"| pumps flagged           | {a['flagged']:.1%}      | {b['flagged']:.1%}      |"
     ]
 
     weeks = new_meta.get("trained_on_weeks")

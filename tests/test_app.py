@@ -10,10 +10,8 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
-HEALTHY = {"bearing_temp_c": 58.0, "vibration_mm_s": 2.1, "discharge_pressure_bar": 6.0,
-           "motor_current_a": 17.5, "hours_since_service": 400.0}
-WORN = {"bearing_temp_c": 88.0, "vibration_mm_s": 7.5, "discharge_pressure_bar": 8.4,
-        "motor_current_a": 24.0, "hours_since_service": 3900.0}
+HEALTHY = { "bearing_temp_c": 58.0,  "vibration_mm_s": 2.1,  "discharge_pressure_bar": 6.0,  "motor_current_a": 17.5,  "hours_since_service":  400.0 }
+WORN    = { "bearing_temp_c": 88.0,  "vibration_mm_s": 7.5,  "discharge_pressure_bar": 8.4,  "motor_current_a": 24.0,  "hours_since_service": 3900.0 }
 
 
 @pytest.fixture(scope="module")
@@ -48,3 +46,5 @@ def test_worn_pump_scores_higher_than_healthy_one(client):
 def test_impossible_reading_is_rejected(client):
     r = client.post("/predict", json={**HEALTHY, "vibration_mm_s": -1})
     assert r.status_code == 422
+
+# .\.venv\Scripts\python -m pytest -v tests\

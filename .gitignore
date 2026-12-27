@@ -9,3 +9,4 @@ __pycache__/
 
 # Files typed during a session, kept out of Git so the tree stays clean.
 scratch/
+.vscode/
